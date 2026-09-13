@@ -12,6 +12,7 @@ module.exports = {
   location: 'Punjai Puliampatti, India',
   email: 'praneshmadhan646@gmail.com',
   github: 'https://github.com/Pranesh-2005',
+  supportUrl: 'https://razorpay.me/@praneshjs',
   twitterHandle: '@',
   socialMedia: [
     {

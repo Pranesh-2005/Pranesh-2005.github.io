@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import sr from '@utils/sr';
-import { srConfig, email } from '@config';
+import { srConfig, email, supportUrl } from '@config';
 import styled from 'styled-components';
 import { theme, mixins, media, Section, Heading } from '@styles';
 const { colors, fontSizes, fonts } = theme;
@@ -40,9 +40,20 @@ const StyledTitle = styled.h4`
   ${media.thone`font-size: 32px;`};
   ${media.phone`font-size: 26px;`};
 `;
+const StyledButtons = styled.div`
+  ${mixins.flexCenter};
+  flex-wrap: wrap;
+  margin-top: 50px;
+  a {
+    margin: 10px;
+  }
+`;
 const StyledEmailLink = styled.a`
   ${mixins.bigButton};
-  margin-top: 50px;
+`;
+const StyledSupportLink = styled.a`
+  ${mixins.bigButton};
+  background-color: ${colors.transGreen};
 `;
 
 const Contact = ({ data }) => {
@@ -59,9 +70,15 @@ const Contact = ({ data }) => {
 
       <div dangerouslySetInnerHTML={{ __html: html }} />
 
-      <StyledEmailLink href={`mailto:${email}`} target="_blank" rel="nofollow noopener noreferrer">
-        {buttonText}
-      </StyledEmailLink>
+      <StyledButtons>
+        <StyledEmailLink href={`mailto:${email}`} target="_blank" rel="nofollow noopener noreferrer">
+          {buttonText}
+        </StyledEmailLink>
+
+        <StyledSupportLink href={supportUrl} target="_blank" rel="nofollow noopener noreferrer">
+          Support My Work
+        </StyledSupportLink>
+      </StyledButtons>
     </StyledContainer>
   );
 };
