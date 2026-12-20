@@ -54,7 +54,11 @@ module.exports = {
       name: 'Projects',
       url: '/#projects',
     },
-        {
+    {
+      name: 'Open Source',
+      url: '/#opensource',
+    },
+    {
       name: 'Certificates',
       url: '/#certificates',
     },

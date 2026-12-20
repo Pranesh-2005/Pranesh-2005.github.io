@@ -5,6 +5,7 @@ import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import sr from '@utils/sr';
 import { srConfig } from '@config';
 import { FormattedIcon } from '@components/icons';
+import { trackSpotlight } from '../magiui/effects';
 import styled from 'styled-components';
 import { theme, mixins, media, Section, Button } from '@styles';
 
@@ -66,6 +67,26 @@ const StyledProjectInner = styled.div`
   border-radius: ${theme.borderRadius};
   transition: ${theme.transition};
   background-color: ${colors.lightNavy};
+  &:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      260px circle at var(--x, 50%) var(--y, 50%),
+      rgba(100, 255, 218, 0.12),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  &:hover:before {
+    opacity: 1;
+  }
 `;
 
 const StyledProject = styled.div`
@@ -214,7 +235,7 @@ const Projects = ({ data }) => {
                     transitionDelay: `${i >= 3 ? (i - 3) * 100 : 0}ms`,
                   }}
                 >
-                  <StyledProjectInner>
+                  <StyledProjectInner onMouseMove={trackSpotlight}>
                     <header>
                       <StyledProjectHeader>
                         <StyledFolder>

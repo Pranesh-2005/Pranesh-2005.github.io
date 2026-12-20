@@ -1,5 +1,5 @@
 ---
-date: '2025-05-02'
+date: '2026-10-01'
 title: 'Github Readme Stats Fast'
 github: 'https://github.com/Pranesh-2005/github-readme-stats-fast'
 external: 'https://github-readme-stats-fast.vercel.app'
@@ -13,4 +13,4 @@ company: 'BIT'
 showInProjects: true
 ---
 
-Built a website that shows all github stats with zero cache and offers streak calculation + WakaTime calculation
+Fast GitHub stats cards with zero cache, streak and WakaTime stats, plus a GitHub Action. 315+ stars and 77 forks.

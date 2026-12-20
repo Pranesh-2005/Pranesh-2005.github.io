@@ -1,7 +1,7 @@
 import React from 'react';
 import { graphql } from 'gatsby';
 import PropTypes from 'prop-types';
-import { Layout, Hero, About, Experience, Skills, Featured, Projects, Contact, Certificates } from '@components';
+import { Layout, Hero, About, Experience, Skills, Featured, OpenSource, Projects, Contact, Certificates } from '@components';
 import styled from 'styled-components';
 import { Main } from '@styles';
 import Head from '../components/head';
@@ -27,6 +27,7 @@ const IndexPage = ({ location, data }) => {
         <Experience data={data.experience.edges} />
         <Skills data={data.skills.edges} />
         <Featured data={data.featured.edges} />
+        <OpenSource />
         <Projects data={data.projects.edges} />
         <Certificates data={data.certificates.edges} />
         <Contact data={data.contact.edges} />
@@ -52,6 +53,7 @@ export const pageQuery = graphql`
             title
             name
             subtitle
+            subtitles
             buttonText
           }
           html

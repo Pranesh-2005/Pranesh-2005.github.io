@@ -2,18 +2,20 @@
 title: 'About Me'
 avatar: 'me.png'
 skills:
-  - Coding
-  - Reading Posts and Blogs of Tech
-  - Playing Football
-  - Exploring Ideas
-  - Problem Solving
-  - Team Management
-  - Guiding
+  - Python, FastAPI
+  - LLM agents, MCP
+  - RAG, LangGraph
+  - vLLM, Modal
+  - PyTorch, Transformers
+  - Docker, AWS
 ---
 
-Hello! I'm Pranesh, from Punjai Puliampatti.
+Hello! I'm Pranesh, from Punjai Puliampatti. I like building the tools that AI engineers use every day, and fixing them when they break.
 
-I'm a creative, punctual, goal-driven individual with strong moral values and ethics, paired with high energy, good communication, solid organizational skills, and attention to detail.
+I built [turnloop](https://github.com/Pranesh-2005/turnloop), an agentic coding harness written from scratch (tool loop, subagents, MCP) that has 1,700+ downloads on PyPI, and [RagObserve](https://github.com/Pranesh-2005/RagObserve), which traces RAG pipelines with 136× lower overhead.
 
-I completed my Bachelor of Technology at [Bannari Amman Institute of Technology, Sathyamangalam](https://www.bitsathy.ac.in/) in Artificial Intelligence and Machine Learning (2022–2026), with a final CGPA of [7.97]() / 10.
+I also contribute to open source: 10 merged PRs in Hugging Face Transformers, llama.cpp, IBM Docling, Pipecat and more. My [github-readme-stats-fast](https://github.com/Pranesh-2005/github-readme-stats-fast) has 315+ stars.
 
+I completed my Bachelor of Technology at [Bannari Amman Institute of Technology, Sathyamangalam](https://www.bitsathy.ac.in/) in Artificial Intelligence and Machine Learning (2022–2026), with a final CGPA of 7.97 / 10.
+
+Here are a few things I work with:
