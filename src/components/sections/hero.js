@@ -109,7 +109,7 @@ const StyledStats = styled.div`
     color: ${colors.green};
     ${media.phone`font-size: 26px;`};
   }
-  span {
+  div > span {
     font-size: ${fontSizes.md};
     color: ${colors.lightSlate};
   }
