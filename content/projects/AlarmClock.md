@@ -9,7 +9,7 @@ tech:
   - Python
   - Bert(RoBerta)
 company: 'BIT'
-showInProjects: false
+showInProjects: true
 ---
 
 Emotion Detection in text using Bert Model which can detect emotions in different Languages.

@@ -7,7 +7,7 @@ tech:
   - Next.JS
   - Typescript
 company: ''
-showInProjects: false
+showInProjects: true
 ---
 
 Built a Progressive Web Application(PWA) to manage Passwords and credentials secure in a vault.dat file which will be hassed by SHA 256 Hashing.

@@ -8,7 +8,7 @@ tech:
   - TypeScript
   - JS
 company: 'BIT'
-showInProjects: false
+showInProjects: true
 ---
 
 Built a website to parse the whatsapp chat export file (.txt) files into human viewable one that looks like whatsapp for more readability
