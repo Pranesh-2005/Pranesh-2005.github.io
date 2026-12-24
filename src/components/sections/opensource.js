@@ -39,25 +39,32 @@ const REPOS = [
     y: 420,
   },
   {
+    name: 'Google ADK',
+    meta: '★22.8k · 1 PR',
+    url: 'https://github.com/google/adk-python/commit/3a4b783ab',
+    x: 900,
+    y: 60,
+  },
+  {
     name: 'txtai',
     meta: '★13.7k · 2 PRs',
     url: 'https://github.com/neuml/txtai/pulls?q=is%3Apr+author%3APranesh-2005+is%3Amerged',
     x: 900,
-    y: 100,
+    y: 180,
   },
   {
     name: 'PixelRAG',
     meta: '★11k · 1 PR',
     url: 'https://github.com/StarTrail-org/PixelRAG/pull/224',
     x: 900,
-    y: 240,
+    y: 300,
   },
   {
     name: 'OpenInference',
     meta: 'Arize · 2 PRs',
     url: 'https://github.com/Arize-ai/openinference/pulls?q=is%3Apr+author%3APranesh-2005+is%3Amerged',
     x: 900,
-    y: 380,
+    y: 420,
   },
 ];
 const CX = 500;
@@ -176,9 +183,9 @@ const OpenSource = () => {
     <StyledContainer id="opensource" ref={revealContainer}>
       <Heading>Open Source</Heading>
       <StyledIntro>
-        10 merged pull requests in the libraries AI runs on.{' '}
+        11 merged pull requests in the libraries AI runs on.{' '}
         <a href={ALL_PRS} target="_blank" rel="nofollow noopener noreferrer">
-          See them all on GitHub
+          Browse the PRs on GitHub
         </a>
       </StyledIntro>
       <StyledDiagram>
@@ -206,7 +213,7 @@ const OpenSource = () => {
         </svg>
         <StyledHub as="div" style={{ left: '50%', top: `${(CY / 480) * 100}%` }}>
           <strong>Pranesh</strong>
-          <span>10 merged PRs</span>
+          <span>11 merged PRs</span>
         </StyledHub>
         {REPOS.map(r => (
           <StyledNode

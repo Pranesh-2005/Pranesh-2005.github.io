@@ -5,8 +5,8 @@ name: 'Pranesh'
 subtitle: 'I build open-source AI tools, and fix bugs in the LLM libraries you use.'
 subtitles:
   - 'I build open-source AI tools, and fix bugs in the LLM libraries you use.'
-  - 'I build agent harnesses and RAG tooling, and ship fixes to Transformers, llama.cpp and Docling.'
-  - 'Agentic coding harness on PyPI. 10 merged PRs in the libraries AI runs on.'
+  - 'I build agent harnesses and RAG tooling, and ship fixes to Transformers, llama.cpp and Google ADK.'
+  - 'Agentic coding harness on PyPI. 11 merged PRs in the libraries AI runs on.'
 buttonText: 'Get In Touch'
 ---
 
