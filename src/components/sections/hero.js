@@ -115,7 +115,7 @@ const StyledStats = styled.div`
   }
 `;
 const STATS = [
-  [11, '', 'merged OSS PRs'],
+  [12, '', 'merged OSS PRs'],
   [600, '+', 'GitHub stars'],
   [3600, '+', 'PyPI downloads'],
 ];

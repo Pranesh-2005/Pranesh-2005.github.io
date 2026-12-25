@@ -6,30 +6,37 @@ import { theme, mixins, media, Section, Heading } from '@styles';
 const { colors, fontSizes, fonts } = theme;
 
 const ALL_PRS =
-  'https://github.com/search?q=is%3Apr+author%3APranesh-2005+is%3Amerged+repo%3Ahuggingface%2Ftransformers+repo%3Aggml-org%2Fllama.cpp+repo%3Apipecat-ai%2Fpipecat+repo%3Aneuml%2Ftxtai+repo%3AArize-ai%2Fopeninference+repo%3AStarTrail-org%2FPixelRAG+repo%3Adocling-project%2Fdocling&type=pullrequests';
+  'https://github.com/search?q=is%3Apr+author%3APranesh-2005+is%3Amerged+repo%3Ahuggingface%2Ftransformers+repo%3Aggml-org%2Fllama.cpp+repo%3Apipecat-ai%2Fpipecat+repo%3Aneuml%2Ftxtai+repo%3AArize-ai%2Fopeninference+repo%3AStarTrail-org%2FPixelRAG+repo%3Adocling-project%2Fdocling+repo%3ASignificant-Gravitas%2FAutoGPT&type=pullrequests';
 
 // x/y: node centre in the 1000x480 diagram (left column x=100, right column x=900).
 const REPOS = [
+  {
+    name: 'AutoGPT',
+    meta: '★188k · 1 PR',
+    url: 'https://github.com/Significant-Gravitas/AutoGPT/pull/18465',
+    x: 100,
+    y: 60,
+  },
   {
     name: 'Transformers',
     meta: '★169k · 1 PR',
     url: 'https://github.com/huggingface/transformers/pull/51761',
     x: 100,
-    y: 60,
+    y: 150,
   },
   {
     name: 'llama.cpp',
     meta: '★137k · 1 PR',
     url: 'https://github.com/ggml-org/llama.cpp/pull/33548',
     x: 100,
-    y: 180,
+    y: 240,
   },
   {
     name: 'IBM Docling',
     meta: '★72k · 1 PR',
     url: 'https://github.com/docling-project/docling/pull/5832',
     x: 100,
-    y: 300,
+    y: 330,
   },
   {
     name: 'Pipecat',
@@ -183,7 +190,7 @@ const OpenSource = () => {
     <StyledContainer id="opensource" ref={revealContainer}>
       <Heading>Open Source</Heading>
       <StyledIntro>
-        11 merged pull requests in the libraries AI runs on.{' '}
+        12 merged pull requests in the libraries AI runs on.{' '}
         <a href={ALL_PRS} target="_blank" rel="nofollow noopener noreferrer">
           Browse the PRs on GitHub
         </a>
@@ -213,7 +220,7 @@ const OpenSource = () => {
         </svg>
         <StyledHub as="div" style={{ left: '50%', top: `${(CY / 480) * 100}%` }}>
           <strong>Pranesh</strong>
-          <span>11 merged PRs</span>
+          <span>12 merged PRs</span>
         </StyledHub>
         {REPOS.map(r => (
           <StyledNode
