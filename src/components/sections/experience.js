@@ -17,6 +17,7 @@ const StyledTabs = styled.div`
   position: relative;
   ${media.thone`
     display: block;
+    width: 100%;
   `};
 `;
 const StyledTabList = styled.ul`

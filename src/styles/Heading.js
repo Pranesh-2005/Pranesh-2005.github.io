@@ -12,6 +12,7 @@ const Heading = styled.h3`
   white-space: nowrap;
   font-size: ${fontSizes.h3};
   ${media.tablet`font-size: 24px;`};
+  ${media.phablet`white-space: normal;`};
 
   &:before {
     counter-increment: section;
@@ -38,6 +39,10 @@ const Heading = styled.h3`
     ${media.desktop`width: 200px`};
     ${media.tablet`width: 100%;`};
     ${media.thone`margin-left: 10px;`};
+    ${media.phablet`
+      flex: 1;
+      width: auto;
+    `};
   }
 `;
 
