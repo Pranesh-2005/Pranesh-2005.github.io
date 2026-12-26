@@ -4,6 +4,7 @@ import Img from 'gatsby-image';
 import sr from '@utils/sr';
 import { srConfig } from '@config';
 import { FormattedIcon } from '@components/icons';
+import { tilt, trackSpotlight } from '../magiui/effects';
 import styled from 'styled-components';
 import { theme, mixins, media, Section, Heading } from '@styles';
 const { colors, fontSizes, fonts } = theme;
@@ -135,6 +136,31 @@ const StyledImgContainer = styled.a`
     grid-column: 1 / -1;
     opacity: 0.25;
   `};
+  /* Glare Card (Aceternity UI): highlight follows the cursor. */
+  &:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    border-radius: inherit;
+    background: radial-gradient(
+      320px circle at var(--x, 50%) var(--y, 50%),
+      rgba(255, 255, 255, 0.22),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  &:hover {
+    ${tilt};
+    &:after {
+      opacity: 1;
+    }
+  }
   &:hover,
   &:focus {
     background: transparent;
@@ -272,6 +298,7 @@ const Featured = ({ data }) => {
                 </StyledContent>
 
                 <StyledImgContainer
+                  onMouseMove={trackSpotlight}
                   href={external ? external : github ? github : '#'}
                   target="_blank"
                   rel="nofollow noopener noreferrer">

@@ -5,7 +5,7 @@ import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import sr from '@utils/sr';
 import { srConfig } from '@config';
 import { FormattedIcon } from '@components/icons';
-import { trackSpotlight } from '../magiui/effects';
+import { BorderBeam, tilt, trackSpotlight } from '../magiui/effects';
 import styled from 'styled-components';
 import { theme, mixins, media, Section, Button } from '@styles';
 
@@ -52,7 +52,7 @@ const StyledGrid = styled.div`
 
     ${media.desktop`grid-template-columns: repeat(3, 1fr);`}
     ${media.tablet`grid-template-columns: repeat(2, 1fr);`}
-    ${media.phone`grid-template-columns: repeat(1, 1fr);`}
+    ${media.phablet`grid-template-columns: repeat(1, 1fr);`}
   }
 `;
 
@@ -84,7 +84,8 @@ const StyledProjectInner = styled.div`
     transition: opacity 0.3s ease;
     pointer-events: none;
   }
-  &:hover:before {
+  &:hover:before,
+  &:hover > ${BorderBeam}, &:focus-within > ${BorderBeam} {
     opacity: 1;
   }
 `;
@@ -98,6 +99,7 @@ const StyledProject = styled.div`
     outline: 0;
     ${StyledProjectInner} {
       transform: translateY(-5px);
+      ${tilt};
     }
   }
 `;
@@ -231,11 +233,13 @@ const Projects = ({ data }) => {
                 <StyledProject
                   ref={el => (revealProjects.current[i] = el)}
                   tabIndex="0"
+                  onMouseMove={trackSpotlight}
                   style={{
                     transitionDelay: `${i >= 3 ? (i - 3) * 100 : 0}ms`,
                   }}
                 >
-                  <StyledProjectInner onMouseMove={trackSpotlight}>
+                  <StyledProjectInner>
+                    <BorderBeam aria-hidden="true" />
                     <header>
                       <StyledProjectHeader>
                         <StyledFolder>

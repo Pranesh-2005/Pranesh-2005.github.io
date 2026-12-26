@@ -6,7 +6,7 @@ subtitle: 'I build open-source AI tools, and fix bugs in the LLM libraries you u
 subtitles:
   - 'I build open-source AI tools, and fix bugs in the LLM libraries you use.'
   - 'I build agent harnesses and RAG tooling, and ship fixes to AutoGPT, Transformers and llama.cpp.'
-  - 'Agentic coding harness on PyPI. 12 merged PRs in the libraries AI runs on.'
+  - 'Agentic coding harness on PyPI. 13 merged PRs in the libraries AI runs on.'
 buttonText: 'Get In Touch'
 ---
 

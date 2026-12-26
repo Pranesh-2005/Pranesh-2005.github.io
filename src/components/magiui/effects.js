@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
-import styled, { keyframes } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 
 // Small React 16 ports of Magic UI effects. All of them respect prefers-reduced-motion.
 const reduced = () =>
@@ -180,11 +180,66 @@ export const ScrollProgress = () => {
   return <Bar style={{ transform: `scaleX(${p})` }} aria-hidden="true" />;
 };
 
-// Magic Card: call on mouse move; the card's CSS reads --x/--y for its spotlight.
+const spin = keyframes`
+  to { transform: rotate(1turn); }
+`;
+// Border Beam (Magic UI): light running round the edge of a position: relative card.
+// The parent sets its opacity, so it only shows on hover or focus.
+export const BorderBeam = styled.span`
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  &:before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1000px;
+    height: 1000px;
+    margin: -500px 0 0 -500px;
+    background: conic-gradient(transparent 0 65%, #64ffda 95%, transparent);
+    animation: ${spin} 4s linear infinite;
+    animation-play-state: paused;
+  }
+  *:hover > &:before,
+  *:focus-within > &:before {
+    animation-play-state: running;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:before {
+      animation: none;
+      background: #64ffda;
+    }
+  }
+`;
+
+// 3D Card (Aceternity UI): tilt towards the cursor, using --rx/--ry from trackSpotlight.
+export const tilt = css`
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+      translateY(-5px);
+  }
+`;
+
+// Magic Card: call on mouse move; the card's CSS reads --x/--y for its spotlight
+// and --rx/--ry (at most 4deg) for its tilt.
 export const trackSpotlight = e => {
   const r = e.currentTarget.getBoundingClientRect();
   e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`);
   e.currentTarget.style.setProperty('--y', `${e.clientY - r.top}px`);
+  e.currentTarget.style.setProperty('--rx', `${4 - (8 * (e.clientY - r.top)) / r.height}deg`);
+  e.currentTarget.style.setProperty('--ry', `${(8 * (e.clientX - r.left)) / r.width - 4}deg`);
 };
 
 HyperText.propTypes = { text: PropTypes.string.isRequired, duration: PropTypes.number };
