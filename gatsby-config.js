@@ -52,7 +52,6 @@ module.exports = {
         icon: 'src/images/logo.png',
       },
     },
-    `gatsby-plugin-offline`,
     // ...rest of your existing plugins
     {
       resolve: 'gatsby-source-filesystem',
