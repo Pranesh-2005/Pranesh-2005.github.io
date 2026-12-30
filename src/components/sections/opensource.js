@@ -6,83 +6,90 @@ import { theme, mixins, media, Section, Heading } from '@styles';
 const { colors, fontSizes, fonts } = theme;
 
 const ALL_PRS =
-  'https://github.com/search?q=is%3Apr+author%3APranesh-2005+is%3Amerged+repo%3Ahuggingface%2Ftransformers+repo%3Aggml-org%2Fllama.cpp+repo%3Apipecat-ai%2Fpipecat+repo%3Aneuml%2Ftxtai+repo%3AArize-ai%2Fopeninference+repo%3AStarTrail-org%2FPixelRAG+repo%3Adocling-project%2Fdocling+repo%3ASignificant-Gravitas%2FAutoGPT+repo%3Aassafelovic%2Fgpt-researcher&type=pullrequests';
+  'https://github.com/search?q=is%3Apr+author%3APranesh-2005+is%3Amerged+repo%3Ahuggingface%2Ftransformers+repo%3Aggml-org%2Fllama.cpp+repo%3Apipecat-ai%2Fpipecat+repo%3Aneuml%2Ftxtai+repo%3AArize-ai%2Fopeninference+repo%3AStarTrail-org%2FPixelRAG+repo%3Adocling-project%2Fdocling+repo%3ASignificant-Gravitas%2FAutoGPT+repo%3Aassafelovic%2Fgpt-researcher+repo%3Ahome-assistant%2Fcore&type=pullrequests';
 
 // x/y: node centre in the 1000x480 diagram (left column x=100, right column x=900).
 const REPOS = [
+  {
+    name: 'Home Assistant',
+    meta: '★93k · 1 PR',
+    url: 'https://github.com/home-assistant/core/pull/200344',
+    x: 100,
+    y: 60,
+  },
   {
     name: 'AutoGPT',
     meta: '★188k · 1 PR',
     url: 'https://github.com/Significant-Gravitas/AutoGPT/pull/18465',
     x: 100,
-    y: 60,
+    y: 150,
   },
   {
     name: 'Transformers',
     meta: '★169k · 1 PR',
     url: 'https://github.com/huggingface/transformers/pull/51761',
     x: 100,
-    y: 150,
+    y: 240,
   },
   {
     name: 'llama.cpp',
     meta: '★137k · 1 PR',
     url: 'https://github.com/ggml-org/llama.cpp/pull/33548',
     x: 100,
-    y: 240,
+    y: 330,
   },
   {
     name: 'IBM Docling',
     meta: '★72k · 1 PR',
     url: 'https://github.com/docling-project/docling/pull/5832',
     x: 100,
-    y: 330,
+    y: 420,
   },
   {
     name: 'Pipecat',
     meta: '★17.6k · 2 PRs',
     url: 'https://github.com/pipecat-ai/pipecat/pulls?q=is%3Apr+author%3APranesh-2005+is%3Amerged',
     x: 100,
-    y: 420,
+    y: 510,
   },
   {
     name: 'GPT Researcher',
     meta: '★31k · 1 PR',
     url: 'https://github.com/assafelovic/gpt-researcher/pull/2475',
     x: 900,
-    y: 60,
+    y: 105,
   },
   {
     name: 'Google ADK',
     meta: '★22.8k · 1 PR',
     url: 'https://github.com/google/adk-python/commit/3a4b783ab',
     x: 900,
-    y: 150,
+    y: 195,
   },
   {
     name: 'txtai',
     meta: '★13.7k · 2 PRs',
     url: 'https://github.com/neuml/txtai/pulls?q=is%3Apr+author%3APranesh-2005+is%3Amerged',
     x: 900,
-    y: 240,
+    y: 285,
   },
   {
     name: 'PixelRAG',
     meta: '★11k · 1 PR',
     url: 'https://github.com/StarTrail-org/PixelRAG/pull/224',
     x: 900,
-    y: 330,
+    y: 375,
   },
   {
     name: 'OpenInference',
     meta: 'Arize · 2 PRs',
     url: 'https://github.com/Arize-ai/openinference/pulls?q=is%3Apr+author%3APranesh-2005+is%3Amerged',
     x: 900,
-    y: 420,
+    y: 465,
   },
 ];
 const CX = 500;
-const CY = 240;
+const CY = 285;
 // Beams run centre to centre; the opaque boxes sit on top, so ends stay joined at any width.
 const beam = ({ x, y }) => {
   const mx = (x + CX) / 2;
@@ -110,7 +117,7 @@ const StyledDiagram = styled.div`
   position: relative;
   width: 100%;
   max-width: 1000px;
-  height: 480px;
+  height: 570px;
   margin: 0 auto;
   svg {
     position: absolute;
@@ -197,13 +204,13 @@ const OpenSource = () => {
     <StyledContainer id="opensource" ref={revealContainer}>
       <Heading>Open Source</Heading>
       <StyledIntro>
-        13 merged pull requests in the libraries AI runs on.{' '}
+        14 merged pull requests in the libraries AI runs on.{' '}
         <a href={ALL_PRS} target="_blank" rel="nofollow noopener noreferrer">
           Browse the PRs on GitHub
         </a>
       </StyledIntro>
       <StyledDiagram>
-        <svg viewBox="0 0 1000 480" preserveAspectRatio="none" aria-hidden="true">
+        <svg viewBox="0 0 1000 570" preserveAspectRatio="none" aria-hidden="true">
           {REPOS.map((r, i) => (
             <g key={r.name}>
               <path
@@ -225,9 +232,9 @@ const OpenSource = () => {
             </g>
           ))}
         </svg>
-        <StyledHub as="div" style={{ left: '50%', top: `${(CY / 480) * 100}%` }}>
+        <StyledHub as="div" style={{ left: '50%', top: `${(CY / 570) * 100}%` }}>
           <strong>Pranesh</strong>
-          <span>13 merged PRs</span>
+          <span>14 merged PRs</span>
         </StyledHub>
         {REPOS.map(r => (
           <StyledNode
@@ -235,7 +242,7 @@ const OpenSource = () => {
             href={r.url}
             target="_blank"
             rel="nofollow noopener noreferrer"
-            style={{ left: `${r.x / 10}%`, top: `${(r.y / 480) * 100}%` }}
+            style={{ left: `${r.x / 10}%`, top: `${(r.y / 570) * 100}%` }}
           >
             <strong>{r.name}</strong>
             <span>{r.meta}</span>
