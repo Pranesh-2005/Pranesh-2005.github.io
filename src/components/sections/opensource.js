@@ -40,8 +40,8 @@ const REPOS = [
   },
   {
     name: 'IBM Docling',
-    meta: '★72k · 1 PR',
-    url: 'https://github.com/docling-project/docling/pull/5832',
+    meta: '★72k · 2 PRs',
+    url: 'https://github.com/docling-project/docling/pulls?q=is%3Apr+author%3APranesh-2005+is%3Amerged',
     x: 100,
     y: 420,
   },
@@ -204,7 +204,7 @@ const OpenSource = () => {
     <StyledContainer id="opensource" ref={revealContainer}>
       <Heading>Open Source</Heading>
       <StyledIntro>
-        14 merged pull requests in the libraries AI runs on.{' '}
+        15 merged pull requests in the libraries AI runs on.{' '}
         <a href={ALL_PRS} target="_blank" rel="nofollow noopener noreferrer">
           Browse the PRs on GitHub
         </a>
@@ -234,7 +234,7 @@ const OpenSource = () => {
         </svg>
         <StyledHub as="div" style={{ left: '50%', top: `${(CY / 570) * 100}%` }}>
           <strong>Pranesh</strong>
-          <span>14 merged PRs</span>
+          <span>15 merged PRs</span>
         </StyledHub>
         {REPOS.map(r => (
           <StyledNode
